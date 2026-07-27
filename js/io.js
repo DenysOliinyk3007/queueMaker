@@ -78,6 +78,12 @@ function populateBlankRack() {
   sel.innerHTML = racks().map(r => `<option value="${r}">${r}</option>`).join('');
   if (racks().includes(keep)) sel.value = keep; else sel.value = racks()[Math.min(1, racks().length - 1)];   // default: rack 2
 }
+function populateQCRack() {
+  const sel = $('qcRack');
+  const keep = sel.value;
+  sel.innerHTML = racks().map(r => `<option value="${r}">${r}</option>`).join('');
+  if (racks().includes(keep)) sel.value = keep; else sel.value = racks()[0];   // default: rack 1
+}
 $('importFile').addEventListener('change', e => {
   const file = e.target.files && e.target.files[0]; if (!file) return;
   const slotIndex = +$('importRack').value;
