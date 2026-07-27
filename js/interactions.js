@@ -43,6 +43,7 @@ function setLC(lc) {
   if (state.plates.length !== racks().length) rebuildPlates();   // resize staging to the LC's rack count
   populateImportRack();
   populateBlankRack();
+  populateQCRack();
   populateQuadrantMap();
 }
 $('lcSeg').addEventListener('click', e => {

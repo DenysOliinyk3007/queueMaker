@@ -41,34 +41,41 @@ function orderSamples(seq, mode, seed) {
   return out;
 }
 
-/* insert auto blank/wash runs per the Blanks block; positions cycle A1, A2… in the blank rack */
-function insertBlanks(seq, c) {
-  if (!c.blankBracket && c.blankInterval === 'none') return seq;
+// per-kind auto-insertion settings ('blank' → Blanks block, 'qc' → QCs block)
+function fillerCfg(c, kind) {
+  return kind === 'qc'
+    ? { rack: c.qcRack,    bracket: c.qcBracket,    interval: c.qcInterval,    every: c.qcEvery,    count: c.qcCount }
+    : { rack: c.blankRack, bracket: c.blankBracket, interval: c.blankInterval, every: c.blankEvery, count: c.blankCount };
+}
+/* insert auto blank/QC runs per the matching block; positions cycle A1, A2… in the chosen rack */
+function insertFillers(seq, c, kind) {
+  const f = fillerCfg(c, kind);
+  if (!f.bracket && f.interval === 'none') return seq;
   const positions = ROWS.flatMap(r => COLS.map(col => r + col));
   let bi = 0;
-  const nextBlank = () => ({ type: 'blank', rack: c.blankRack, well: positions[(bi++) % positions.length], cfg: c, label: '' });
+  const next = () => ({ type: kind, rack: f.rack, well: positions[(bi++) % positions.length], cfg: c, label: '' });
   const out = [];
-  const runBlanks = () => { for (let k = 0; k < Math.max(1, c.blankCount || 1); k++) out.push(nextBlank()); };   // N blanks per break
-  for (let k = 0; k < c.blankBracket; k++) out.push(nextBlank());     // before the run
-  if (c.blankInterval === 'every') {
+  const run = () => { for (let k = 0; k < Math.max(1, f.count || 1); k++) out.push(next()); };   // N per break
+  for (let k = 0; k < f.bracket; k++) out.push(next());     // before the run
+  if (f.interval === 'every') {
     let n = 0;
-    for (const it of seq) { out.push(it); if (it.type === 'sample' && ++n % c.blankEvery === 0) runBlanks(); }
-  } else if (c.blankInterval === 'between') {
+    for (const it of seq) { out.push(it); if (it.type === 'sample' && ++n % f.every === 0) run(); }
+  } else if (f.interval === 'between') {
     let prev = null;
     for (const it of seq) {
-      if (it.type === 'sample') { const k = conditionKey(it); if (prev !== null && k !== prev) runBlanks(); prev = k; }
+      if (it.type === 'sample') { const k = conditionKey(it); if (prev !== null && k !== prev) run(); prev = k; }
       out.push(it);
     }
-  } else if (c.blankInterval === 'betweenSlots') {
+  } else if (f.interval === 'betweenSlots') {
     let prev = null;
     for (const it of seq) {
-      if (it.type === 'sample') { if (prev !== null && it.rack !== prev) runBlanks(); prev = it.rack; }
+      if (it.type === 'sample') { if (prev !== null && it.rack !== prev) run(); prev = it.rack; }
       out.push(it);
     }
   } else {
     out.push(...seq);
   }
-  for (let k = 0; k < c.blankBracket; k++) out.push(nextBlank());     // after the run
+  for (let k = 0; k < f.bracket; k++) out.push(next());     // after the run
   return out;
 }
 
@@ -93,12 +100,15 @@ function buildQueue() {
   state.batches.forEach(b => b.items.forEach(it => items.push({ ...it, cfg: b.cfg })));
 
   const rnd = document.querySelector('input[name="rnd"]:checked').value;
-  // "between …" blanks only make sense once samples are grouped, so force the matching grouping
-  const mode = c.blankInterval === 'between'      ? (rnd === 'off' ? 'conditionKeep' : 'condition')
-             : c.blankInterval === 'betweenSlots' ? (rnd === 'off' ? 'slotKeep' : 'slotGroup')
+  // "between …" blanks/QCs only make sense once samples are grouped, so force the matching grouping
+  const wantsBetween      = c.blankInterval === 'between'      || c.qcInterval === 'between';
+  const wantsBetweenSlots = c.blankInterval === 'betweenSlots' || c.qcInterval === 'betweenSlots';
+  const mode = wantsBetween      ? (rnd === 'off' ? 'conditionKeep' : 'condition')
+             : wantsBetweenSlots ? (rnd === 'off' ? 'slotKeep' : 'slotGroup')
              : rnd;
   let sequence = orderSamples(items, mode, state.seeds[rnd]);
-  sequence = insertBlanks(sequence, c);
+  sequence = insertFillers(sequence, c, 'blank');
+  sequence = insertFillers(sequence, c, 'qc');
 
   let sampleCount = 0, qcCount = 0, blankCount = 0, blankSeq = 0;
   const usedRacks = new Set();
