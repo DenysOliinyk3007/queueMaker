@@ -1,0 +1,6 @@
+services:
+  queuemaker:
+    build: .
+    ports:
+      - "8123:80"
+    restart: unless-stopped

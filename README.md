@@ -46,3 +46,13 @@ queueMaker/
 └── README.md
 ```
 
+## Running with Docker
+
+Static site served by nginx. From the repo root:
+
+```
+docker compose up --build -d
+```
+
+Then open http://localhost:8123. Stop with `docker compose down`.
+
