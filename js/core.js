@@ -25,7 +25,7 @@ const $ = id => document.getElementById(id);
 
 // which text fields are remembered between visits (date is intentionally excluded — it resets to today)
 const STORE_KEY = 'queueMaker.settings.v1';
-const PERSIST_FIELDS = ['instID','evosepNo','gradientID','personalID','expID','MSmethod','ThermoMethodPath','LCmethod','brukerSep','output_name','blankBracket','blankInterval','blankEvery','blankCount','qcBracket','qcInterval','qcEvery','qcCount'];
+const PERSIST_FIELDS = ['instID','evosepNo','gradientID','personalID','expID','MSmethod','ThermoMethodPath','LCmethod','brukerSep','output_name','blankBracket','blankInterval','blankEvery','blankCount','qcAmount','qcBracket','qcInterval','qcEvery','qcCount'];
 
 /* ---------- state (starts empty) ---------- */
 const state = {
@@ -68,6 +68,7 @@ function cfg() {
     blankInterval: $('blankInterval').value,                             // 'none' | 'every' | 'between'
     blankEvery: Math.max(1, parseInt($('blankEvery').value || '1', 10)),
     blankCount: Math.max(1, parseInt($('blankCount').value || '1', 10)),   // how many blanks per break
+    qcAmount: $('qcAmount').value,
     qcRack: $('qcRack').value,
     qcBracket: Math.max(0, parseInt($('qcBracket').value || '0', 10)),
     qcInterval: $('qcInterval').value,                                     // 'none' | 'every' | 'between' | 'betweenSlots'
