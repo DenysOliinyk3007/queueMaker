@@ -25,7 +25,7 @@ const $ = id => document.getElementById(id);
 
 // which text fields are remembered between visits (date is intentionally excluded — it resets to today)
 const STORE_KEY = 'queueMaker.settings.v1';
-const PERSIST_FIELDS = ['instID','evosepNo','gradientID','personalID','expID','MSmethod','ThermoMethodPath','LCmethod','brukerSep','output_name','blankBracket','blankInterval','blankEvery','blankCount','qcAmount','qcBracket','qcInterval','qcEvery','qcCount'];
+const PERSIST_FIELDS = ['instID','evosepNo','gradientID','personalID','projectID','expID','MSmethod','ThermoMethodPath','LCmethod','brukerSep','output_name','blankBracket','blankInterval','blankEvery','blankCount','qcAmount','qcBracket','qcInterval','qcEvery','qcCount'];
 
 /* ---------- state (starts empty) ---------- */
 const state = {
@@ -58,7 +58,7 @@ function cfg() {
     inst: state.inst,
     instID: val('instID'), evosepNo: val('evosepNo'),
     gradientID: val('gradientID'), personalID: val('personalID'), dateID: val('dateID'),
-    expID: val('expID'),
+    projectID: val('projectID'), expID: val('expID'),
     MSmethod: val('MSmethod'), LCmethod: val('LCmethod'), thermoPath: val('ThermoMethodPath'), brukerSep: val('brukerSep'),
     random: document.querySelector('input[name="rnd"]:checked').value,   // 'off' | 'slot' | 'full' | 'condition'
     outputName: ($('output_name').value.trim() || 'queue.csv'),
@@ -78,6 +78,11 @@ function cfg() {
 }
 
 /* ---------- persistence (localStorage) ---------- */
+// values remembered from before they were renamed to the lab naming scheme
+const RENAMED = {
+  instID: { TIMS1: 'TIMS01', TIMS2: 'TIMS02', TIMS5: 'TIMS05', ZENO1: 'Zeno1', ZENO2: 'Zeno2', ZENO3: 'Zeno3' },
+  gradientID: { Whisper20: 'Wsp20', Whisper40: 'Wsp40', Whisper80: 'Wsp80', Whisper120: 'Wsp120' },
+};
 function saveSettings() {
   try {
     const data = { inst: state.inst, lc: state.lc, random: document.querySelector('input[name="rnd"]:checked').value, fields: {} };
@@ -89,7 +94,13 @@ function loadSettings() {
   let data;
   try { data = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return; }
   if (!data) return;
-  if (data.fields) PERSIST_FIELDS.forEach(id => { if (data.fields[id] != null) $(id).value = data.fields[id]; });
+  if (data.fields) PERSIST_FIELDS.forEach(id => {
+    const stored = data.fields[id];
+    if (stored == null) return;
+    const el = $(id), fallback = el.value;
+    el.value = (RENAMED[id] && RENAMED[id][stored]) || stored;
+    if (el.tagName === 'SELECT' && el.selectedIndex < 0) el.value = fallback;   // remembered option no longer exists → keep the default
+  });
   setInstrument(['Thermo', 'Sciex', 'Bruker'].includes(data.inst) ? data.inst : 'Thermo');
   setLC(data.lc || 'Evosep');
   if (data.random) {

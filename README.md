@@ -21,6 +21,33 @@ Interactive builder for mass-spectrometry acquisition queues, for **Thermo**, **
 - Live CSV preview and export.
 - **384-well plate translation window.**
 
+## File naming
+
+Every run name is built in this order, joined with `_`:
+
+```
+<date>_<MS>_<LC>_<gradient>_<user>_<sample type>_<free part>
+```
+
+| Token | Values |
+|---|---|
+| date | `YYYYMMDD`, always today |
+| MS | `OA1`–`OA5`, `TIMS01`, `TIMS02`, `TIMS05`, `STEL1`, `Zeno1`–`Zeno3` |
+| LC | `Eno01`, `Eno02`, … (Evosep, two digits) or `Neo1`, `Neo2`, … (Vanquish Neo) |
+| gradient | `Wsp20`–`Wsp120` (Whisper) or `30SPD`–`500SPD` |
+| user | personal ID, e.g. `JoDo` |
+| sample type | samples and blanks: `SA_<project number>` (`SA` = sample, followed by the biosafety project number); QCs: `ADIAMA_HeLa_<amount>` on the Astrals, `DIAMA_HeLa_<amount>` on all other instruments |
+| free part | experiment ID plus well (`…_A1`), `QC_<well>`, `blank_<n>`, or the imported layout name |
+
+Examples:
+
+```
+20261203_OA2_Eno03_60SPD_JoDo_SA_A123_MyExperiment_A1
+20261203_OA2_Eno03_60SPD_JoDo_SA_A123_MyExperiment_blank_0
+20261203_OA2_Eno03_60SPD_JoDo_ADIAMA_HeLa_5ng_MyExperiment_QC_A1
+20261203_TIMS02_Eno05_60SPD_JoDo_DIAMA_HeLa_200ng_MyExperiment_QC_A1
+```
+
 ## Project structure
 
 ```
