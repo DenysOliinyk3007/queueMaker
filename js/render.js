@@ -113,9 +113,10 @@ function updatePreviewOnly() {
   // required text fields — empty ones would otherwise emit placeholder text into the queue
   const req = (id, warnId) => { const miss = !$(id).value.trim(); $(id).classList.toggle('invalid', miss); $(warnId).hidden = !miss; return miss; };
   const noExp  = req('expID', 'expIDwarn');
+  const noProj = req('projectID', 'projectIDwarn');
   const noPers = req('personalID', 'personalIDwarn');
   const noMeth = req('MSmethod', 'msMethodWarn');
-  const blocked = noExp || noPers || noMeth;
+  const blocked = noExp || noProj || noPers || noMeth;
 
   const addDisabled = !s.total || blocked;
   $('addBtn').disabled = addDisabled;

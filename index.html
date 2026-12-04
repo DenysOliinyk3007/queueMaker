@@ -11,12 +11,12 @@
   <meta name="description" content="Interactive Evosep MS acquisition queue builder for Thermo and Sciex instruments — up to 6 plates, sample/blank/QC wells, CSV export with Bracket Type=4.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ee7303'/><circle cx='11' cy='11' r='3' fill='%23fff'/><circle cx='21' cy='11' r='3' fill='%23fff' fill-opacity='.9'/><circle cx='11' cy='21' r='3' fill='%23fff' fill-opacity='.55'/><circle cx='21' cy='21' r='3' fill='%23fff' fill-opacity='.55'/></svg>">
-  <link rel="stylesheet" href="css/theme.css?v=38">
-  <link rel="stylesheet" href="css/base.css?v=38">
-  <link rel="stylesheet" href="css/plate.css?v=38">
-  <link rel="stylesheet" href="css/queue.css?v=38">
-  <link rel="stylesheet" href="css/modal.css?v=38">
-  <link rel="stylesheet" href="css/responsive.css?v=38">
+  <link rel="stylesheet" href="css/theme.css?v=39">
+  <link rel="stylesheet" href="css/base.css?v=39">
+  <link rel="stylesheet" href="css/plate.css?v=39">
+  <link rel="stylesheet" href="css/queue.css?v=39">
+  <link rel="stylesheet" href="css/modal.css?v=39">
+  <link rel="stylesheet" href="css/responsive.css?v=39">
 </head>
 <body>
 
@@ -62,13 +62,13 @@
       <div class="field">
         <label class="lab" for="instID">Instrument</label>
         <select id="instID">
-          <option>TIMS1</option><option>TIMS2</option><option>TIMS3</option><option>TIMS5</option>
           <option>OA1</option><option>OA2</option><option selected>OA3</option><option>OA4</option><option>OA5</option>
-          <option>ECL1</option><option>STEL1</option><option>ZENO1</option><option>ZENO2</option><option>ZENO3</option>
+          <option>TIMS01</option><option>TIMS02</option><option>TIMS05</option>
+          <option>STEL1</option><option>Zeno1</option><option>Zeno2</option><option>Zeno3</option>
         </select>
       </div>
       <div class="field row">
-        <div><label class="lab" for="evosepNo">Evosep no.</label>
+        <div><label class="lab" for="evosepNo">LC no.</label>
           <select id="evosepNo">
             <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option>
             <option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option>
@@ -76,10 +76,10 @@
         </div>
         <div><label class="lab" for="gradientID">Gradient</label>
           <select id="gradientID">
-            <option value="Whisper20">Whisper 20</option>
-            <option value="Whisper40">Whisper 40</option>
-            <option value="Whisper80">Whisper 80</option>
-            <option value="Whisper120">Whisper 120</option>
+            <option value="Wsp20">Whisper 20</option>
+            <option value="Wsp40">Whisper 40</option>
+            <option value="Wsp80">Whisper 80</option>
+            <option value="Wsp120">Whisper 120</option>
             <option value="30SPD">30 SPD</option>
             <option value="60SPD">60 SPD</option>
             <option value="100SPD">100 SPD</option>
@@ -93,6 +93,10 @@
         <div><label class="lab" for="personalID">Personal ID <span style="color:var(--danger)">*</span></label><input type="text" id="personalID" placeholder="e.g. JoDo" required>
           <div class="hint err" id="personalIDwarn" hidden>Personal ID is required.</div></div>
         <div><label class="lab" for="dateID">Date</label><input type="text" id="dateID" readonly title="Always today's date"></div>
+      </div>
+      <div class="field">
+        <label class="lab" for="projectID">Project number <span style="color:var(--danger)">*</span></label><input type="text" id="projectID" placeholder="biosafety project no., e.g. A123" required>
+        <div class="hint err" id="projectIDwarn" hidden>Project number is required.</div>
       </div>
       <div class="field">
         <label class="lab" for="expID">Experiment ID <span style="color:var(--danger)">*</span></label><input type="text" id="expID" placeholder="required" required>
@@ -331,14 +335,14 @@
   </div>
 </div>
 
-<script src="js/core.js?v=38"></script>
-<script src="js/naming.js?v=38"></script>
-<script src="js/queue.js?v=38"></script>
-<script src="js/render.js?v=38"></script>
-<script src="js/interactions.js?v=38"></script>
-<script src="js/modal384.js?v=38"></script>
-<script src="js/ui.js?v=38"></script>
-<script src="js/io.js?v=38"></script>
-<script src="js/main.js?v=38"></script>
+<script src="js/core.js?v=39"></script>
+<script src="js/naming.js?v=39"></script>
+<script src="js/queue.js?v=39"></script>
+<script src="js/render.js?v=39"></script>
+<script src="js/interactions.js?v=39"></script>
+<script src="js/modal384.js?v=39"></script>
+<script src="js/ui.js?v=39"></script>
+<script src="js/io.js?v=39"></script>
+<script src="js/main.js?v=39"></script>
 </body>
 </html>
